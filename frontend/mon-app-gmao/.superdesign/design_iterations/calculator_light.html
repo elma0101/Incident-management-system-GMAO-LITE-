@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Mode Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="calculator_theme_light.css" rel="stylesheet">
+</head>
+<body class="bg-background min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-xs">
+    <div class="bg-white rounded-3xl shadow-lg p-6">
+      <div class="calculator-display h-24 bg-muted rounded-2xl mb-6 p-4 text-5xl text-foreground text-right font-medium flex items-center justify-end">0</div>
+      <div class="grid grid-cols-4 gap-3">
+        <button class="calculator-button col-span-2 bg-secondary/50 text-foreground rounded-xl p-5 hover:bg-accent/20">C</button>
+        <button class="calculator-button bg-secondary/50 text-foreground rounded-xl p-5 hover:bg-accent/20">⌫</button>
+        <button class="calculator-button bg-primary/90 text-primary-foreground rounded-xl p-5 hover:bg-primary/80">÷</button>
+        
+        <button class="calculator-button bg-secondary/50 text-foreground rounded-xl p-5 hover:bg-accent/20">7</button>
+        <button class="calculator-button bg-secondary/50 text-foreground rounded-xl p-5 hover:bg-accent/20">8</button>
+        <button class="calculator-button bg-secondary/50 text-foreground rounded-xl p-5 hover:bg-accent/20">9</button>
+        <button class="calculator-button bg-primary/90 text-primary-foreground rounded-xl p-5 hover:bg-primary/80">×</button>
+        
+        <button class="calculator-button bg-secondary/50 text-foreground rounded-xl p-5 hover:bg-accent/20">4</button>
+        <button class="calculator-button bg-secondary/50 text-foreground rounded-xl p-5 hover:bg-accent/20">5</button>
+        <button class="calculator-button bg-secondary/50 text-foreground rounded-xl p-5 hover:bg-accent/20">6</button>
+        <button class="calculator-button bg-primary/90 text-primary-foreground rounded-xl p-5 hover:bg-primary/80">−</button>
+        
+        <button class="calculator-button bg-secondary/50 text-foreground rounded-xl p-5 hover:bg-accent/20">1</button>
+        <button class="calculator-button bg-secondary/50 text-foreground rounded-xl p-5 hover:bg-accent/20">2</button>
+        <button class="calculator-button bg-secondary/50 text-foreground rounded-xl p-5 hover:bg-accent/20">3</button>
+        <button class="calculator-button bg-primary/90 text-primary-foreground rounded-xl p-5 hover:bg-primary/80">+</button>
+        
+        <button class="calculator-button col-span-2 bg-secondary/50 text-foreground rounded-xl p-5 hover:bg-accent/20">0</button>
+        <button class="calculator-button bg-secondary/50 text-foreground rounded-xl p-5 hover:bg-accent/20">.</button>
+        <button class="calculator-button bg-primary text-primary-foreground rounded-xl p-5 hover:bg-primary/90">=</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

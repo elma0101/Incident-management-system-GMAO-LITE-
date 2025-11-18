@@ -1,0 +1,382 @@
+[
+  {
+    "guid": "HVAC-001-CTA-NORD",
+    "nom_equipement": "Centrale de Traitement d'Air CTA-NORD-01",
+    "type_ifc": "IfcAirTerminalBox",
+    "type_equipement_coswin": "CENTRALE TRAITEMENT AIR",
+    "parent_geo": {
+      "code": "LOC_TECH_001",
+      "nom": "Local Technique Nord",
+      "etage": "SOUS-SOL"
+    },
+    "anomalies_possibles": [
+      "Ventilateur défaillant",
+      "Filtre encrassé",
+      "Surchauffe moteur",
+      "Vibrations anormales",
+      "Fuite circuit hydraulique",
+      "Défaut régulation température"
+    ]
+  },
+  {
+    "guid": "ELEC-001-TGBT-PRINCIPAL",
+    "nom_equipement": "Tableau Général Basse Tension TGBT-01",
+    "type_ifc": "IfcElectricDistributionBoard",
+    "type_equipement_coswin": "TABLEAU ELECTRIQUE",
+    "parent_geo": {
+      "code": "LOC_ELEC_001",
+      "nom": "Local Électrique Principal",
+      "etage": "SOUS-SOL"
+    },
+    "anomalies_possibles": [
+      "Disjoncteur qui déclenche",
+      "Échauffement anormal",
+      "Voyants défaillants",
+      "Bruit anormal contacteur",
+      "Défaut isolement",
+      "Perte de phase"
+    ]
+  },
+  {
+    "guid": "PROD-001-CNC-ROUTER",
+    "nom_equipement": "Fraiseuse CNC HAAS VF-4SS",
+    "type_ifc": "IfcManufacturingEquipment",
+    "type_equipement_coswin": "MACHINE CNC",
+    "parent_geo": {
+      "code": "LOC_PROD_001",
+      "nom": "Atelier Production Zone A",
+      "etage": "REZ-DE-CHAUSSEE"
+    },
+    "anomalies_possibles": [
+      "Alarme broche surchauffe",
+      "Défaut lubrification",
+      "Usure excessive outils",
+      "Problème changeur d'outils",
+      "Défaut codeur position",
+      "Fuite liquide de refroidissement"
+    ]
+  },
+  {
+    "guid": "HVAC-002-CHAUDIERE-GAZ",
+    "nom_equipement": "Chaudière Gaz Condensation 500kW",
+    "type_ifc": "IfcBoiler",
+    "type_equipement_coswin": "CHAUDIERE GAZ",
+    "parent_geo": {
+      "code": "LOC_CHAUFF_001",
+      "nom": "Chaufferie Principale",
+      "etage": "SOUS-SOL"
+    },
+    "anomalies_possibles": [
+      "Défaut allumage brûleur",
+      "Pression gaz insuffisante",
+      "Surchauffe échangeur",
+      "Défaut évacuation fumées",
+      "Fuite circuit primaire",
+      "Arrêt sécurité température"
+    ]
+  },
+  {
+    "guid": "ELEC-002-GROUPE-ELECTROGENE",
+    "nom_equipement": "Groupe Électrogène Diesel 250kVA",
+    "type_ifc": "IfcElectricGenerator",
+    "type_equipement_coswin": "GROUPE ELECTROGENE",
+    "parent_geo": {
+      "code": "LOC_SECOURS_001",
+      "nom": "Local Groupe Électrogène",
+      "etage": "EXTERIEUR"
+    },
+    "anomalies_possibles": [
+      "Défaut démarrage moteur",
+      "Niveau carburant bas",
+      "Surchauffe alternateur",
+      "Fuite liquide de refroidissement",
+      "Défaut charge batterie",
+      "Alarme pression huile"
+    ]
+  },
+  {
+    "guid": "PROD-002-COMPRESSEUR-AIR",
+    "nom_equipement": "Compresseur à Vis Atlas Copco GA55",
+    "type_ifc": "IfcCompressor",
+    "type_equipement_coswin": "COMPRESSEUR AIR",
+    "parent_geo": {
+      "code": "LOC_UTIL_001",
+      "nom": "Local Utilités",
+      "etage": "SOUS-SOL"
+    },
+    "anomalies_possibles": [
+      "Surchauffe compresseur",
+      "Chute de pression",
+      "Niveau d'huile insuffisant",
+      "Filtre à air colmaté",
+      "Défaut séparateur huile/air",
+      "Vibrations excessives"
+    ]
+  },
+  {
+    "guid": "HVAC-003-TOUR-REFRIGERATION",
+    "nom_equipement": "Tour de Refroidissement BAC 350kW",
+    "type_ifc": "IfcCoolingTower",
+    "type_equipement_coswin": "TOUR REFROIDISSEMENT",
+    "parent_geo": {
+      "code": "LOC_TOITURE_001",
+      "nom": "Toiture Bâtiment Principal",
+      "etage": "TOITURE"
+    },
+    "anomalies_possibles": [
+      "Ventilateur en panne",
+      "Encrassement échangeur",
+      "Niveau d'eau insuffisant",
+      "Problème distribution d'eau",
+      "Corrosion structure",
+      "Défaut moteur ventilateur"
+    ]
+  },
+  {
+    "guid": "PROD-003-ROBOT-SOUDAGE",
+    "nom_equipement": "Robot de Soudage KUKA KR 16-2",
+    "type_ifc": "IfcIndustrialRobot",
+    "type_equipement_coswin": "ROBOT SOUDAGE",
+    "parent_geo": {
+      "code": "LOC_PROD_002",
+      "nom": "Atelier Soudage",
+      "etage": "REZ-DE-CHAUSSEE"
+    },
+    "anomalies_possibles": [
+      "Défaut calibrage axes",
+      "Usure câbles robot",
+      "Problème torche soudage",
+      "Défaut capteur collision",
+      "Erreur positionnement",
+      "Surchauffe servo-moteurs"
+    ]
+  },
+  {
+    "guid": "ELEC-003-TRANSFORMATEUR-HT",
+    "nom_equipement": "Transformateur HT/BT 1000kVA",
+    "type_ifc": "IfcTransformer",
+    "type_equipement_coswin": "TRANSFORMATEUR",
+    "parent_geo": {
+      "code": "LOC_TRANSFO_001",
+      "nom": "Poste de Transformation",
+      "etage": "EXTERIEUR"
+    },
+    "anomalies_possibles": [
+      "Surchauffe transformateur",
+      "Niveau d'huile bas",
+      "Défaut isolement",
+      "Bruit anormal",
+      "Fuite d'huile diélectrique",
+      "Défaut protection Buchholz"
+    ]
+  },
+  {
+    "guid": "PROD-004-PRESSE-HYDRAULIQUE",
+    "nom_equipement": "Presse Hydraulique Schuler 800T",
+    "type_ifc": "IfcHydraulicPress",
+    "type_equipement_coswin": "PRESSE HYDRAULIQUE",
+    "parent_geo": {
+      "code": "LOC_PROD_003",
+      "nom": "Atelier Emboutissage",
+      "etage": "REZ-DE-CHAUSSEE"
+    },
+    "anomalies_possibles": [
+      "Fuite circuit hydraulique",
+      "Pression insuffisante",
+      "Surchauffe huile hydraulique",
+      "Défaut vérin principal",
+      "Usure guides coulisseau",
+      "Problème système sécurité"
+    ]
+  },
+  {
+    "guid": "HVAC-004-POMPE-CHALEUR",
+    "nom_equipement": "Pompe à Chaleur Air/Eau 150kW",
+    "type_ifc": "IfcHeatPump",
+    "type_equipement_coswin": "POMPE CHALEUR",
+    "parent_geo": {
+      "code": "LOC_TOITURE_002",
+      "nom": "Toiture Annexe",
+      "etage": "TOITURE"
+    },
+    "anomalies_possibles": [
+      "Défaut compresseur",
+      "Fuite fluide frigorigène",
+      "Encrassement évaporateur",
+      "Défaut détendeur",
+      "Givrage batterie extérieure",
+      "Problème régulation électronique"
+    ]
+  },
+  {
+    "guid": "PROD-005-CONVOYEUR-AERIEN",
+    "nom_equipement": "Convoyeur Aérien Motorisé 50m",
+    "type_ifc": "IfcConveyorSegment",
+    "type_equipement_coswin": "CONVOYEUR",
+    "parent_geo": {
+      "code": "LOC_PROD_004",
+      "nom": "Ligne d'Assemblage",
+      "etage": "REZ-DE-CHAUSSEE"
+    },
+    "anomalies_possibles": [
+      "Rupture chaîne convoyeur",
+      "Usure galets guidage",
+      "Défaut motoréducteur",
+      "Désalignement rails",
+      "Problème système tension",
+      "Bruit anormal roulements"
+    ]
+  },
+  {
+    "guid": "ELEC-004-ONDULEUR-UPS",
+    "nom_equipement": "Onduleur UPS Schneider 100kVA",
+    "type_ifc": "IfcUnitaryEquipment",
+    "type_equipement_coswin": "ONDULEUR UPS",
+    "parent_geo": {
+      "code": "LOC_INFORM_001",
+      "nom": "Local Informatique",
+      "etage": "SOUS-SOL"
+    },
+    "anomalies_possibles": [
+      "Défaut batterie onduleur",
+      "Surchauffe onduleur",
+      "Alarme surcharge",
+      "Défaut ventilation",
+      "Problème bypass",
+      "Tension sortie instable"
+    ]
+  },
+  {
+    "guid": "HVAC-005-VENTILATEUR-EXTRACTION",
+    "nom_equipement": "Ventilateur Extraction Fumées 15000m³/h",
+    "type_ifc": "IfcFan",
+    "type_equipement_coswin": "VENTILATEUR EXTRACTION",
+    "parent_geo": {
+      "code": "LOC_PROD_005",
+      "nom": "Atelier Peinture",
+      "etage": "REZ-DE-CHAUSSEE"
+    },
+    "anomalies_possibles": [
+      "Vibrations ventilateur",
+      "Encrassement roue ventilateur",
+      "Défaut roulements moteur",
+      "Courroie détendue/cassée",
+      "Débit d'air insuffisant",
+      "Bruit anormal ventilateur"
+    ]
+  },
+  {
+    "guid": "PROD-006-FOUR-INDUSTRIEL",
+    "nom_equipement": "Four de Traitement Thermique 1200°C",
+    "type_ifc": "IfcIndustrialFurnace",
+    "type_equipement_coswin": "FOUR INDUSTRIEL",
+    "parent_geo": {
+      "code": "LOC_TRAIT_001",
+      "nom": "Atelier Traitement Thermique",
+      "etage": "REZ-DE-CHAUSSEE"
+    },
+    "anomalies_possibles": [
+      "Défaut résistances chauffantes",
+      "Problème régulation température",
+      "Usure réfractaires",
+      "Défaut thermocouple",
+      "Fuite étanchéité porte",
+      "Surchauffe structure four"
+    ]
+  },
+  {
+    "guid": "ELEC-005-CELLULE-HT",
+    "nom_equipement": "Cellule Haute Tension 20kV",
+    "type_ifc": "IfcSwitchingDevice",
+    "type_equipement_coswin": "CELLULE HT",
+    "parent_geo": {
+      "code": "LOC_TRANSFO_001",
+      "nom": "Poste de Transformation",
+      "etage": "EXTERIEUR"
+    },
+    "anomalies_possibles": [
+      "Défaut disjoncteur HT",
+      "Problème isolement SF6",
+      "Usure contacts électriques",
+      "Défaut protection différentielle",
+      "Corrosion connecteurs",
+      "Alarme pression gaz SF6"
+    ]
+  },
+  {
+    "guid": "PROD-007-STATION-POMPAGE",
+    "nom_equipement": "Station de Pompage Eaux Usées",
+    "type_ifc": "IfcPump",
+    "type_equipement_coswin": "STATION POMPAGE",
+    "parent_geo": {
+      "code": "LOC_UTIL_002",
+      "nom": "Local Pompage",
+      "etage": "SOUS-SOL"
+    },
+    "anomalies_possibles": [
+      "Pompe en panne",
+      "Colmatage crépine aspiration",
+      "Défaut flotteur niveau",
+      "Usure roue pompe",
+      "Fuite garniture mécanique",
+      "Vibrations pompe excessive"
+    ]
+  },
+  {
+    "guid": "HVAC-006-ECHANGEUR-THERMIQUE",
+    "nom_equipement": "Échangeur Thermique à Plaques 500kW",
+    "type_ifc": "IfcHeatExchanger",
+    "type_equipement_coswin": "ECHANGEUR THERMIQUE",
+    "parent_geo": {
+      "code": "LOC_CHAUFF_001",
+      "nom": "Chaufferie Principale",
+      "etage": "SOUS-SOL"
+    },
+    "anomalies_possibles": [
+      "Encrassement plaques échangeur",
+      "Fuite circuit primaire",
+      "Perte efficacité échange",
+      "Corrosion plaques",
+      "Défaut joint étanchéité",
+      "Pression différentielle élevée"
+    ]
+  },
+  {
+    "guid": "PROD-008-MACHINE-INJECTION",
+    "nom_equipement": "Presse à Injection Plastique Arburg 520C",
+    "type_ifc": "IfcInjectionMoldingMachine",
+    "type_equipement_coswin": "PRESSE INJECTION",
+    "parent_geo": {
+      "code": "LOC_PLAST_001",
+      "nom": "Atelier Plasturgie",
+      "etage": "REZ-DE-CHAUSSEE"
+    },
+    "anomalies_possibles": [
+      "Défaut système injection",
+      "Problème régulation température",
+      "Usure vis d'injection",
+      "Fuite circuit hydraulique",
+      "Défaut moule/démoulage",
+      "Problème dosage matière"
+    ]
+  },
+  {
+    "guid": "ELEC-006-MOTEUR-HAUTE-PUISSANCE",
+    "nom_equipement": "Moteur Asynchrone 200kW 1500tr/min",
+    "type_ifc": "IfcElectricMotor",
+    "type_equipement_coswin": "MOTEUR ELECTRIQUE",
+    "parent_geo": {
+      "code": "LOC_PROD_006",
+      "nom": "Atelier Mécanique Lourde",
+      "etage": "REZ-DE-CHAUSSEE"
+    },
+    "anomalies_possibles": [
+      "Surchauffe moteur",
+      "Vibrations anormales",
+      "Bruit roulements",
+      "Défaut isolement bobinage",
+      "Usure balais collecteur",
+      "Déséquilibre rotor"
+    ]
+  }
+]

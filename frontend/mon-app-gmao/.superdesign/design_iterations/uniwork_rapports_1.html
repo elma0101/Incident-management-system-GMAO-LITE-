@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniWork - Rapports</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="uniwork_theme_3.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body style="background-color: var(--gris-fond);">
+
+    <div class="flex h-screen bg-gray-100">
+        <!-- Sidebar -->
+        <div class="hidden md:flex flex-col w-64" style="background-color: var(--bleu-principal); color: var(--blanc);">
+            <div class="flex items-center justify-center h-16">
+                <i data-lucide="building-2" class="h-8 w-8 mr-2"></i>
+                <span class="text-2xl font-bold font-['Inter']">UniWork</span>
+            </div>
+            <div class="flex flex-col flex-1 overflow-y-auto">
+                <nav class="flex-1 px-2 py-4">
+                    <a href="uniwork_3.html" class="flex items-center px-4 py-2 mt-2 text-gray-300 hover:text-white hover:bg-blue-700 rounded-md">
+                        <i data-lucide="layout-dashboard" class="h-6 w-6 mr-3"></i>
+                        Dashboard
+                    </a>
+                    <a href="uniwork_demandes_1.html" class="flex items-center px-4 py-2 mt-2 text-gray-300 hover:text-white hover:bg-blue-700 rounded-md">
+                        <i data-lucide="inbox" class="h-6 w-6 mr-3"></i>
+                        Demandes
+                    </a>
+                    <a href="uniwork_ordres_1.html" class="flex items-center px-4 py-2 mt-2 text-gray-300 hover:text-white hover:bg-blue-700 rounded-md">
+                        <i data-lucide="wrench" class="h-6 w-6 mr-3"></i>
+                        Ordres de Travail
+                    </a>
+                    <a href="uniwork_rapports_1.html" class="flex items-center px-4 py-2 text-white rounded-md" style="background-color: var(--bleu-secondaire);">
+                        <i data-lucide="bar-chart-3" class="h-6 w-6 mr-3"></i>
+                        Rapports
+                    </a>
+                    <a href="uniwork_admin_1.html" class="flex items-center px-4 py-2 mt-2 text-gray-300 hover:text-white hover:bg-blue-700 rounded-md">
+                        <i data-lucide="settings" class="h-6 w-6 mr-3"></i>
+                        Administration
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="flex flex-col flex-1 overflow-y-auto">
+            <div class="flex items-center justify-between h-16 bg-white border-b" style="border-color: var(--gris-bordure);">
+                <div class="flex items-center px-4">
+                    <h1 class="text-2xl font-semibold" style="color: var(--bleu-principal);">Analyse et Rapports</h1>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8 animate-fade-in">
+                <!-- Report Generation Form -->
+                <div class="p-6 bg-white rounded-lg shadow-sm mb-8" style="box-shadow: var(--shadow-sm);">
+                    <h3 class="text-lg font-semibold mb-4">Générer un Rapport</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <select class="px-4 py-2 border rounded-md" style="border-color: var(--gris-bordure);">
+                            <option>Type de rapport...</option>
+                            <option>Performance des équipes</option>
+                            <option>Maintenance par équipement</option>
+                            <option>Analyse des pannes</option>
+                        </select>
+                        <input type="date" class="px-4 py-2 border rounded-md" style="border-color: var(--gris-bordure);" placeholder="Date de début">
+                        <input type="date" class="px-4 py-2 border rounded-md" style="border-color: var(--gris-bordure);" placeholder="Date de fin">
+                        <button class="px-4 py-2 text-sm font-semibold text-white rounded-md flex items-center justify-center" style="background-color: var(--bleu-secondaire);">
+                            <i data-lucide="download" class="w-4 h-4 mr-2"></i>
+                            Exporter
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="p-6 bg-white rounded-lg shadow-sm" style="box-shadow: var(--shadow-sm);">
+                        <h3 class="text-lg font-semibold mb-4">DI par Type d'Anomalie (30 derniers jours)</h3>
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                    <div class="p-6 bg-white rounded-lg shadow-sm" style="box-shadow: var(--shadow-sm);">
+                        <h3 class="text-lg font-semibold mb-4">OT Résolus par Mois</h3>
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Chart.js Pie Chart
+        const pieCtx = document.getElementById('pieChart').getContext('2d');
+        new Chart(pieCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Électricité', 'Plomberie', 'CVC', 'Serrurerie', 'Autre'],
+                datasets: [{
+                    label: 'DI par Type',
+                    data: [12, 19, 8, 5, 3],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(153, 102, 255, 0.7)'
+                    ],
+                    borderColor: 'var(--blanc)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                }
+            }
+        });
+
+        // Chart.js Bar Chart
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin'],
+                datasets: [{
+                    label: 'OT Résolus',
+                    data: [65, 59, 80, 81, 56, 55],
+                    backgroundColor: 'rgba(93, 156, 236, 0.7)',
+                    borderColor: 'rgba(93, 156, 236, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

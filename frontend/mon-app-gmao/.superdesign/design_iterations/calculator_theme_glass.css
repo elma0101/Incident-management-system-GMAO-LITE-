@@ -1,0 +1,139 @@
+:root {
+  --background: oklch(0.98 0 0 / 0.8);
+  --foreground: oklch(0.15 0 0);
+  --primary: oklch(0.85 0.1 270 / 0.9);
+  --primary-foreground: oklch(0.1 0 0);
+  --secondary: oklch(0.95 0 0 / 0.4);
+  --border: oklch(1 0 0 / 0.2);
+  --shadow-md: 0 8px 32px rgb(0 0 0 / 0.1);
+  --backdrop-blur: blur(16px);
+  --accent: oklch(0.8 0.12 280 / 0.9);
+  --input: oklch(1 0 0 / 0.1);
+  --muted: oklch(0.95 0 0 / 0.2);
+}
+
+/* Apply the custom properties to the body and html */
+body {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+  backdrop-filter: var(--backdrop-blur);
+}
+
+/* Define custom utility classes for the colors */
+.bg-background {
+  background-color: var(--background) !important;
+}
+
+.bg-foreground {
+  background-color: var(--foreground) !important;
+}
+
+.bg-primary {
+  background-color: var(--primary) !important;
+}
+
+.bg-secondary {
+  background-color: var(--secondary) !important;
+}
+
+.bg-muted {
+  background-color: var(--muted) !important;
+}
+
+.bg-accent {
+  background-color: var(--accent) !important;
+}
+
+.bg-input {
+  background-color: var(--input) !important;
+}
+
+.text-background {
+  color: var(--background) !important;
+}
+
+.text-foreground {
+  color: var(--foreground) !important;
+}
+
+.text-primary {
+  color: var(--primary) !important;
+}
+
+.text-primary-foreground {
+  color: var(--primary-foreground) !important;
+}
+
+.text-secondary {
+  color: var(--secondary) !important;
+}
+
+.text-muted {
+  color: var(--muted) !important;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+/* Hover states */
+.hover\:bg-primary:hover {
+  background-color: var(--primary) !important;
+}
+
+.hover\:bg-accent:hover {
+  background-color: var(--accent) !important;
+}
+
+.hover\:text-foreground:hover {
+  color: var(--foreground) !important;
+}
+
+.hover\:text-primary-foreground:hover {
+  color: var(--primary-foreground) !important;
+}
+
+/* Opacity variants */
+.bg-primary\/80 {
+  background-color: color-mix(in oklch, var(--primary) 80%, transparent) !important;
+}
+
+.hover\:bg-primary\/90:hover {
+  background-color: color-mix(in oklch, var(--primary) 90%, transparent) !important;
+}
+
+.bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.border-border\/20 {
+  border-color: var(--border) !important;
+}
+
+/* Additional styling for better visual appeal */
+.calculator-container {
+  background: var(--secondary);
+  backdrop-filter: var(--backdrop-blur);
+  box-shadow: var(--shadow-md);
+}
+
+.calculator-display {
+  background: var(--input);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+}
+
+.calculator-button {
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border);
+}
+
+.calculator-button:hover {
+  background-color: var(--accent) !important;
+  transform: translateY(-1px);
+}
+
+.calculator-button:active {
+  transform: translateY(0);
+}

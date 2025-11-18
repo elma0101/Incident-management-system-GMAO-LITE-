@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Inter:wght@600;700&display=swap');
+
+:root {
+  /* Palette de couleurs professionnelle */
+  --bleu-principal: #0D2C54; /* Bleu marine pour la navigation, les titres */
+  --bleu-secondaire: #2A5D8A; /* Bleu plus clair pour les actions, les liens */
+  --bleu-accent: #5D9CEC; /* Bleu vif pour les highlights */
+  --bleu-fond-clair: #F0F4F8; /* Fond très clair pour les sections */
+
+  --gris-texte: #333333; /* Texte principal */
+  --gris-secondaire: #6c757d; /* Texte secondaire, placeholders */
+  --gris-bordure: #dee2e6; /* Bordures, séparateurs */
+  --gris-fond: #F8F9FA; /* Fond général de la page */
+  --blanc: #FFFFFF;
+
+  /* Couleurs sémantiques pour les statuts */
+  --vert-succes: #28a745;
+  --orange-alerte: #fd7e14;
+  --rouge-urgent: #dc3545;
+  --jaune-encours: #ffc107;
+
+  /* Typographie */
+  --font-sans: 'Roboto', sans-serif;
+  --font-titres: 'Inter', sans-serif;
+
+  /* Styles de base */
+  --border-radius: 6px;
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.07), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+body {
+  font-family: var(--font-sans) !important;
+  background-color: var(--gris-fond) !important;
+  color: var(--gris-texte) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-titres) !important;
+  color: var(--bleu-principal) !important;
+}

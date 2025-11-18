@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniWork - Collaborative Workspace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="uniwork_theme_2.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--foreground);
+        }
+        .primary-gradient {
+            background: var(--primary);
+        }
+        .sidebar-active {
+            background-color: var(--accent);
+            color: var(--accent-foreground);
+            font-weight: 600;
+        }
+        .card {
+            background-color: var(--card);
+            color: var(--card-foreground);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+    </style>
+</head>
+<body class="flex h-screen antialiased">
+
+    <!-- Sidebar (Left) -->
+    <div class="flex flex-col w-72 bg-[var(--sidebar)] border-r border-[var(--border)]">
+        <div class="flex items-center h-16 px-6">
+            <h1 class="text-xl font-bold">uniwork</h1>
+        </div>
+        <div class="flex-1 p-4 space-y-6 overflow-y-auto">
+            <div>
+                <h3 class="mb-2 ml-2 text-sm font-bold tracking-wider uppercase text-[var(--muted-foreground)]">Workspaces</h3>
+                <ul class="space-y-1">
+                    <li><a href="#" class="flex items-center px-4 py-2 rounded-lg sidebar-active"><i data-lucide="briefcase" class="w-5 h-5 mr-3"></i>Acme Inc.</a></li>
+                    <li><a href="#" class="flex items-center px-4 py-2 text-[var(--muted-foreground)] rounded-lg hover:bg-[var(--accent)]"><i data-lucide="bar-chart-2" class="w-5 h-5 mr-3"></i>Project Phoenix</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="mb-2 ml-2 text-sm font-bold tracking-wider uppercase text-[var(--muted-foreground)]">Rooms</h3>
+                <ul class="space-y-1">
+                    <li><a href="#" class="flex items-center px-4 py-2 text-[var(--muted-foreground)] rounded-lg hover:bg-[var(--accent)]"><i data-lucide="hash" class="w-5 h-5 mr-3"></i>General</a></li>
+                    <li><a href="#" class="flex items-center px-4 py-2 text-[var(--muted-foreground)] rounded-lg hover:bg-[var(--accent)]"><i data-lucide="hash" class="w-5 h-5 mr-3"></i>Marketing</a></li>
+                    <li><a href="#" class="flex items-center px-4 py-2 rounded-lg sidebar-active"><i data-lucide="hash" class="w-5 h-5 mr-3"></i>Finance-Chat</a></li>
+                    <li><a href="#" class="flex items-center px-4 py-2 text-[var(--muted-foreground)] rounded-lg hover:bg-[var(--accent)]"><i data-lucide="hash" class="w-5 h-5 mr-3"></i>Development</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="mb-2 ml-2 text-sm font-bold tracking-wider uppercase text-[var(--muted-foreground)]">AI Assistants</h3>
+                <ul class="space-y-1">
+                    <li><a href="#" class="flex items-center px-4 py-2 text-[var(--muted-foreground)] rounded-lg hover:bg-[var(--accent)]"><i data-lucide="bot" class="w-5 h-5 mr-3"></i>AccountingBot</a></li>
+                    <li><a href="#" class="flex items-center px-4 py-2 text-[var(--muted-foreground)] rounded-lg hover:bg-[var(--accent)]"><i data-lucide="bot" class="w-5 h-5 mr-3"></i>DevHelper</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="p-4 border-t border-[var(--border)]">
+            <a href="#" class="flex items-center px-4 py-2 text-[var(--muted-foreground)] rounded-lg hover:bg-[var(--accent)]">
+                <img src="https://placehold.co/32x32/a78bfa/ffffff/png?text=A" alt="Alice" class="rounded-full mr-3">
+                <span class="font-semibold">Alice</span>
+                <i data-lucide="settings" class="w-5 h-5 ml-auto"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Chat Area (Center) -->
+    <div class="flex flex-col flex-1">
+        <div class="flex items-center justify-between h-16 px-6 border-b border-[var(--border)]">
+            <h2 class="text-xl font-semibold"># Finance-Chat</h2>
+            <div class="flex items-center -space-x-2">
+                <img src="https://placehold.co/32x32/a78bfa/ffffff/png?text=A" alt="Member 1" class="rounded-full border-2 border-[var(--background)]">
+                <img src="https://placehold.co/32x32/c4b5fd/1e1b4b/png?text=B" alt="Member 2" class="rounded-full border-2 border-[var(--background)]">
+                <div class="w-8 h-8 rounded-full bg-[var(--secondary)] flex items-center justify-center text-xs font-bold border-2 border-[var(--background)]">+2</div>
+            </div>
+        </div>
+        <div class="flex-1 p-6 space-y-6 overflow-y-auto">
+            <!-- Chat Messages -->
+            <div class="flex items-start space-x-4">
+                <i data-lucide="bot" class="w-10 h-10 p-2 rounded-full bg-[var(--accent)] text-[var(--primary)]" style="background: var(--primary); color: var(--primary-foreground)"></i>
+                <div class="flex-1">
+                    <div class="flex items-baseline space-x-2">
+                        <span class="font-semibold">AccountingBot</span>
+                        <span class="text-xs text-[var(--muted-foreground)]">3:14 PM</span>
+                    </div>
+                    <div class="p-4 mt-1 card">
+                        <p>Generated the Q3 financial report as requested.</p>
+                        <div class="flex items-center p-3 mt-3 space-x-3 bg-[var(--background)] border border-[var(--border)] rounded-md">
+                            <i data-lucide="file-text" class="w-6 h-6" style="color: oklch(0.7 0.2 25)"></i>
+                            <div class="flex-1">
+                                <p class="font-medium">Q3_Report.pdf</p>
+                                <p class="text-sm text-[var(--muted-foreground)]">1.2 MB</p>
+                            </div>
+                            <i data-lucide="download" class="w-5 h-5 text-[var(--muted-foreground)] cursor-pointer"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-start space-x-4">
+                <img src="https://placehold.co/40x40/c4b5fd/1e1b4b/png?text=B" alt="Bob Smith" class="rounded-full">
+                <div class="flex-1">
+                    <div class="flex items-baseline space-x-2">
+                        <span class="font-semibold">Bob Smith</span>
+                        <span class="text-xs text-[var(--muted-foreground)]">3:16 PM</span>
+                    </div>
+                    <div class="p-4 mt-1 card">
+                        <p>Looks good, can you forecast Q4 revenue based on this data?</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="p-4 bg-[var(--background)] border-t border-[var(--border)]">
+            <div class="flex items-center p-1 bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-sm">
+                <button class="p-2 text-[var(--muted-foreground)] rounded-lg hover:bg-[var(--accent)]"><i data-lucide="plus-circle"></i></button>
+                <input type="text" placeholder="Type a message or use @ to call an AI..." class="flex-1 px-2 bg-transparent focus:outline-none">
+                <button class="p-2 text-[var(--muted-foreground)] rounded-lg hover:bg-[var(--accent)]"><i data-lucide="at-sign"></i></button>
+                <button class="p-2 text-[var(--primary-foreground)] rounded-lg primary-gradient"><i data-lucide="send"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Gallery - Focus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="project_gallery_theme_2.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            font-family: var(--font-sans);
+        }
+        .card {
+            background-color: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease-out;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+        }
+        .card .card-media {
+            overflow: hidden;
+        }
+        .card .card-media img {
+            transition: transform 0.4s ease;
+        }
+        .card:hover .card-media img {
+            transform: scale(1.05);
+        }
+        .card .card-actions {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .card:hover .card-actions {
+            opacity: 1;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background-color: var(--primary);
+            transition: all 0.3s ease-in-out;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+            left: 0;
+        }
+        .search-bar {
+            transition: width 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Top Navigation -->
+    <header class="bg-card/80 backdrop-blur-lg border-b border-border sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-8">
+                <div class="text-primary font-bold text-2xl">CP</div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#" class="nav-link text-foreground font-medium">Explore</a>
+                    <a href="#" class="nav-link text-muted-foreground hover:text-foreground">Ideas</a>
+                    <a href="#" class="nav-link text-muted-foreground hover:text-foreground">Community</a>
+                </div>
+            </div>
+            <div class="flex-1 flex justify-center px-12">
+                 <div class="relative w-full max-w-md">
+                    <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5"></i>
+                    <input type="text" placeholder="Search..." class="search-bar w-full bg-input text-foreground placeholder-muted-foreground pl-12 pr-4 py-2 rounded-full border border-transparent focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent">
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="hidden md:flex items-center space-x-2 px-4 py-2 rounded-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                    <span>Create</span>
+                </button>
+                <button class="icon-btn text-muted-foreground hover:text-foreground">
+                    <i data-lucide="bell" class="w-6 h-6"></i>
+                </button>
+                <div class="relative">
+                    <button class="flex items-center space-x-2">
+                        <img src="https://i.pravatar.cc/40?u=a042581f4e29026704d" alt="User Avatar" class="w-10 h-10 rounded-full">
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            
+            <!-- Card 1 -->
+            <div class="card group">
+                <div class="relative card-media">
+                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-56 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent card-actions flex items-end justify-between p-4">
+                        <div class="flex space-x-2">
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="thumbs-up" class="w-5 h-5"></i></button>
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="message-square" class="w-5 h-5"></i></button>
+                        </div>
+                        <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-semibold text-lg truncate">AI Powered Recipe Generator</h3>
+                    <div class="flex items-center space-x-2 mt-2 text-sm text-muted-foreground">
+                        <img src="https://i.pravatar.cc/24?u=creativecoder" alt="Avatar" class="w-6 h-6 rounded-full">
+                        <span>@CreativeCoder</span>
+                        <span class="px-2 py-0.5 text-xs rounded-full bg-secondary text-secondary-foreground">Lvl 8</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card group">
+                <div class="relative card-media">
+                    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1973&auto=format&fit=crop" alt="Project Image" class="w-full h-56 object-cover">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent card-actions flex items-end justify-between p-4">
+                        <div class="flex space-x-2">
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="thumbs-up" class="w-5 h-5"></i></button>
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="message-square" class="w-5 h-5"></i></button>
+                        </div>
+                        <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-semibold text-lg truncate">Collaborative Story Writing</h3>
+                    <div class="flex items-center space-x-2 mt-2 text-sm text-muted-foreground">
+                        <img src="https://i.pravatar.cc/24?u=storyspinner" alt="Avatar" class="w-6 h-6 rounded-full">
+                        <span>@StorySpinner</span>
+                        <span class="px-2 py-0.5 text-xs rounded-full bg-secondary text-secondary-foreground">Lvl 3</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card group">
+                <div class="relative card-media">
+                    <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-56 object-cover">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent card-actions flex items-end justify-between p-4">
+                        <div class="flex space-x-2">
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="thumbs-up" class="w-5 h-5"></i></button>
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="message-square" class="w-5 h-5"></i></button>
+                        </div>
+                        <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-semibold text-lg truncate">Local Event Finder with AR</h3>
+                    <div class="flex items-center space-x-2 mt-2 text-sm text-muted-foreground">
+                        <img src="https://i.pravatar.cc/24?u=arfinder" alt="Avatar" class="w-6 h-6 rounded-full">
+                        <span>@ARFinder</span>
+                        <span class="px-2 py-0.5 text-xs rounded-full bg-secondary text-secondary-foreground">Lvl 12</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 (Promoted style) -->
+            <div class="card group md:col-span-2 lg:col-span-1" style="background: linear-gradient(135deg, var(--primary), var(--accent));">
+                <div class="p-8 text-primary-foreground flex flex-col h-full">
+                    <h3 class="font-bold text-2xl">Your Project Deserves the Best Hosting!</h3>
+                    <p class="mt-2 opacity-80">Hostman powers your project from idea to production. Promo FIRST10 for 10% off.</p>
+                    <div class="mt-auto pt-8">
+                        <button class="w-full py-2.5 rounded-lg bg-white/90 text-primary font-semibold hover:bg-white transition-colors">
+                            Try It Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card group">
+                <div class="relative card-media">
+                    <img src="https://images.unsplash.com/photo-1516131206008-dd041a9764fd?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-56 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent card-actions flex items-end justify-between p-4">
+                        <div class="flex space-x-2">
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="thumbs-up" class="w-5 h-5"></i></button>
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="message-square" class="w-5 h-5"></i></button>
+                        </div>
+                        <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-semibold text-lg truncate">Personalized Fitness Plan</h3>
+                    <div class="flex items-center space-x-2 mt-2 text-sm text-muted-foreground">
+                        <img src="https://i.pravatar.cc/24?u=fitplan" alt="Avatar" class="w-6 h-6 rounded-full">
+                        <span>@FitPlan</span>
+                        <span class="px-2 py-0.5 text-xs rounded-full bg-secondary text-secondary-foreground">Lvl 5</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card group">
+                <div class="relative card-media">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-56 object-cover">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent card-actions flex items-end justify-between p-4">
+                        <div class="flex space-x-2">
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="thumbs-up" class="w-5 h-5"></i></button>
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="message-square" class="w-5 h-5"></i></button>
+                        </div>
+                        <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-semibold text-lg truncate">Minimalist Pomodoro Timer</h3>
+                    <div class="flex items-center space-x-2 mt-2 text-sm text-muted-foreground">
+                        <img src="https://i.pravatar.cc/24?u=pomodoro" alt="Avatar" class="w-6 h-6 rounded-full">
+                        <span>@Pomodoro</span>
+                        <span class="px-2 py-0.5 text-xs rounded-full bg-secondary text-secondary-foreground">Lvl 2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="card group">
+                <div class="relative card-media">
+                    <img src="https://images.unsplash.com/photo-1530893609608-32a95924b495?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-56 object-cover">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent card-actions flex items-end justify-between p-4">
+                        <div class="flex space-x-2">
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="thumbs-up" class="w-5 h-5"></i></button>
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="message-square" class="w-5 h-5"></i></button>
+                        </div>
+                        <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-semibold text-lg truncate">AI-Powered Code Review</h3>
+                    <div class="flex items-center space-x-2 mt-2 text-sm text-muted-foreground">
+                        <img src="https://i.pravatar.cc/24?u=codereview" alt="Avatar" class="w-6 h-6 rounded-full">
+                        <span>@CodeReview</span>
+                        <span class="px-2 py-0.5 text-xs rounded-full bg-secondary text-secondary-foreground">Lvl 10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="card group">
+                <div class="relative card-media">
+                    <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-56 object-cover">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent card-actions flex items-end justify-between p-4">
+                        <div class="flex space-x-2">
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="thumbs-up" class="w-5 h-5"></i></button>
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="message-square" class="w-5 h-5"></i></button>
+                        </div>
+                        <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-semibold text-lg truncate">Smart Home Automation</h3>
+                    <div class="flex items-center space-x-2 mt-2 text-sm text-muted-foreground">
+                        <img src="https://i.pravatar.cc/24?u=smarthome" alt="Avatar" class="w-6 h-6 rounded-full">
+                        <span>@SmartHome</span>
+                        <span class="px-2 py-0.5 text-xs rounded-full bg-secondary text-secondary-foreground">Lvl 7</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 9 -->
+            <div class="card group">
+                <div class="relative card-media">
+                    <img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-56 object-cover">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent card-actions flex items-end justify-between p-4">
+                        <div class="flex space-x-2">
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="thumbs-up" class="w-5 h-5"></i></button>
+                            <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="message-square" class="w-5 h-5"></i></button>
+                        </div>
+                        <button class="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-semibold text-lg truncate">Language Learning App</h3>
+                    <div class="flex items-center space-x-2 mt-2 text-sm text-muted-foreground">
+                        <img src="https://i.pravatar.cc/24?u=lingo" alt="Avatar" class="w-6 h-6 rounded-full">
+                        <span>@Lingo</span>
+                        <span class="px-2 py-0.5 text-xs rounded-full bg-secondary text-secondary-foreground">Lvl 4</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

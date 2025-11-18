@@ -1,0 +1,115 @@
+:root {
+  --background: oklch(0.9 0 0);
+  --foreground: oklch(0.1 0 0);
+  --primary: oklch(0.6 0.3 30);
+  --primary-foreground: oklch(0.95 0 0);
+  --secondary: oklch(0.7 0 0);
+  --muted: oklch(0.95 0 0);
+  --accent: oklch(0.65 0.25 40);
+  --input: oklch(0.92 0 0);
+  --radius: 0.3rem;
+  --spacing: 0.25rem;
+  --font-sans: 'IBM Plex Mono', monospace;
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.2);
+  --border: 2px solid oklch(0.6 0 0);
+}
+
+/* Apply the custom properties to the body and html */
+body {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+  font-family: var(--font-sans) !important;
+}
+
+/* Define custom utility classes for the colors */
+.bg-background {
+  background-color: var(--background) !important;
+}
+
+.bg-foreground {
+  background-color: var(--foreground) !important;
+}
+
+.bg-primary {
+  background-color: var(--primary) !important;
+}
+
+.bg-secondary {
+  background-color: var(--secondary) !important;
+}
+
+.bg-muted {
+  background-color: var(--muted) !important;
+}
+
+.bg-accent {
+  background-color: var(--accent) !important;
+}
+
+.bg-input {
+  background-color: var(--input) !important;
+}
+
+.text-background {
+  color: var(--background) !important;
+}
+
+.text-foreground {
+  color: var(--foreground) !important;
+}
+
+.text-primary {
+  color: var(--primary) !important;
+}
+
+.text-primary-foreground {
+  color: var(--primary-foreground) !important;
+}
+
+.text-secondary {
+  color: var(--secondary) !important;
+}
+
+.text-muted {
+  color: var(--muted) !important;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+/* Hover states */
+.hover\:bg-foreground:hover {
+  background-color: var(--foreground) !important;
+}
+
+.hover\:text-background:hover {
+  color: var(--background) !important;
+}
+
+/* Border */
+.border-foreground {
+  border-color: var(--foreground) !important;
+}
+
+/* Additional styling for better visual appeal */
+.crt::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0,255,0,0.1) 1px, transparent 1px);
+  background-size: 100% 3px;
+  animation: scanline 2s linear infinite;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}

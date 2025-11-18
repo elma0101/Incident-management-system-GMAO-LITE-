@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@2.0.0/dist/flowbite.min.js"></script>
+  <link href="./calculator_theme_vibrant.css" rel="stylesheet">
+</head>
+<body class="bg-background min-h-screen p-4 flex items-center justify-center">
+  <div class="w-full max-w-xs space-y-4">
+    <div class="bg-input calculator-container rounded-2xl p-4 shadow-md">
+      <div class="calculator-display h-20 bg-muted rounded-xl p-4 text-4xl text-foreground text-right font-medium flex items-center justify-end">
+        0
+      </div>
+      <div class="grid grid-cols-4 gap-2 mt-4">
+        <button class="calculator-button col-span-2 bg-secondary text-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent transition-all active:scale-95">
+          C
+        </button>
+        <button class="calculator-button bg-secondary text-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent transition-all active:scale-95">
+          ⌫
+        </button>
+        <button class="calculator-button bg-primary text-primary-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent hover:text-foreground transition-all active:scale-95">
+          ÷
+        </button>
+        <!-- Number buttons 7-9 -->
+        <button class="calculator-button bg-secondary text-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent transition-all active:scale-95">7</button>
+        <button class="calculator-button bg-secondary text-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent transition-all active:scale-95">8</button>
+        <button class="calculator-button bg-secondary text-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent transition-all active:scale-95">9</button>
+        <button class="calculator-button bg-primary text-primary-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent hover:text-foreground transition-all active:scale-95">×</button>
+        <!-- Number buttons 4-6 -->
+        <button class="calculator-button bg-secondary text-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent transition-all active:scale-95">4</button>
+        <button class="calculator-button bg-secondary text-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent transition-all active:scale-95">5</button>
+        <button class="bg-secondary text-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent transition-all active:scale-95">6</button>
+        <button class="bg-primary text-primary-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent hover:text-foreground transition-all active:scale-95">−</button>
+        <!-- Number buttons 1-3 -->
+        <button class="bg-secondary text-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent transition-all active:scale-95">1</button>
+        <button class="bg-secondary text-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent transition-all active:scale-95">2</button>
+        <button class="bg-secondary text-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent transition-all active:scale-95">3</button>
+        <button class="bg-primary text-primary-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent hover:text-foreground transition-all active:scale-95">+</button>
+        <!-- Bottom row -->
+        <button class="col-span-2 bg-secondary text-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent transition-all active:scale-95">0</button>
+        <button class="bg-secondary text-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent transition-all active:scale-95">.</button>
+        <button class="bg-primary text-primary-foreground rounded-xl p-4 text-xl font-medium hover:bg-accent hover:text-foreground transition-all active:scale-95">=</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

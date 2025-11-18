@@ -1,0 +1,32 @@
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                # FastAPI and core dependencies
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+pydantic==2.11.7
+python-multipart==0.0.9
+
+# Database dependencies
+sqlalchemy==2.0.36
+alembic==1.13.3
+
+# Authentication and security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-decouple==3.8
+
+# Utilities
+python-dotenv==1.1.1
+pytz==2024.2
+typing-extensions==4.14.1
+qrcode[pil]==8.0
+
+# Development dependencies
+pytest==8.3.4
+pytest-asyncio==0.24.0
+httpx==0.27.2
+
+# Optional: PostgreSQL support (uncomment if needed)
+# psycopg2-binary==2.9.9
+
+# Optional: Redis for caching and notifications
+# redis==5.1.1
+# celery==5.4.0

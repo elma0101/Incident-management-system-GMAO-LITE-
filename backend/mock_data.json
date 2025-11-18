@@ -1,0 +1,82 @@
+[
+  {
+    "guid": "1A-guid-porte-01",
+    "nom_equipement": "Porte P-01-101",
+    "type_ifc": "IfcDoor",
+    "type_equipement_coswin": "PORTE",
+    "parent_geo": {
+      "code": "LOC_N01_001",
+      "nom": "Salle de Réunion 101",
+      "etage": "N01"
+    },
+    "anomalies_possibles": [
+      "Serrure bloquée",
+      "Ferme-porte déréglé",
+      "Gonds bruyants"
+    ]
+  },
+  {
+    "guid": "2B-guid-detecteur-01",
+    "nom_equipement": "Detecteur DF-01-101",
+    "type_ifc": "IfcFireSuppressionTerminal",
+    "type_equipement_coswin": "DETECTEUR FUMEE",
+    "parent_geo": {
+      "code": "LOC_N01_001",
+      "nom": "Salle de Réunion 101",
+      "etage": "N01"
+    },
+    "anomalies_possibles": [
+      "Voyant clignotant rouge",
+      "Déclenchement intempestif",
+      "Capot endommagé"
+    ]
+  },
+  {
+    "guid": "3C-guid-luminaire-01",
+    "nom_equipement": "Luminaire L-01-101",
+    "type_ifc": "IfcLightFixture",
+    "type_equipement_coswin": "LUMINAIRE LED",
+    "parent_geo": {
+      "code": "LOC_N01_001",
+      "nom": "Salle de Réunion 101",
+      "etage": "N01"
+    },
+    "anomalies_possibles": [
+      "Ne s'allume pas",
+      "Clignote / Scintille",
+      "Bourdonnement électrique"
+    ]
+  },
+  {
+    "guid": "4D-guid-porte-02",
+    "nom_equipement": "Porte P-01-102",
+    "type_ifc": "IfcDoor",
+    "type_equipement_coswin": "PORTE SIMPLE",
+    "parent_geo": {
+      "code": "LOC_N01_002",
+      "nom": "Bureau 102",
+      "etage": "N01"
+    },
+    "anomalies_possibles": [
+      "Serrure bloquée",
+      "Ferme-porte déréglé",
+      "Gonds bruyants"
+    ]
+  },
+  {
+    "guid": "5E-guid-prise-01",
+    "nom_equipement": "Prise RJ45 RJ-01-102",
+    "type_ifc": "IfcCommunicationsAppliance",
+    "type_equipement_coswin": "PRISE RJ45",
+    "parent_geo": {
+      "code": "LOC_N01_002",
+      "nom": "Bureau 102",
+      "etage": "N01"
+    },
+    "anomalies_possibles": [
+      "Pas de connexion réseau",
+      "Connecteur cassé",
+      "Prise descellée du mur"
+    ]
+  }
+]

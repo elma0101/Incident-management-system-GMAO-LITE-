@@ -1,0 +1,32 @@
+{
+  "id": "test-eq-001",
+  "guid": "test-eq-001",
+  "nom_equipement": "Pompe Hydraulique P-101",
+  "code": "PH-101",
+  "type_equipement_coswin": "PUMP",
+  "type_ifc": "IfcPump",
+  "location_code": "ZONE_A",
+  "status": "OPERATIONAL",
+  "manufacturer": "FlowMaster",
+  "model": "HD-2000",
+  "serial_number": "FM2025-123",
+  "installation_date": "2024-01-15",
+  "warranty_expiry": "2026-01-15",
+  "anomalies_possibles": [
+    "Bruit anormal de fonctionnement",
+    "Fuite au niveau des joints",
+    "Pression insuffisante",
+    "Vibrations excessives",
+    "Surchauffe du moteur"
+  ],
+  "maintenance_interval_days": 90,
+  "last_maintenance_date": "2025-05-15",
+  "next_maintenance_date": "2025-08-15",
+  "downtime_hours": 12.5,
+  "total_maintenance_tasks": 4,
+  "reliability_score": 92,
+  "criticality_level": "HIGH",
+  "cost_center": "PROD-01",
+  "asset_value": 15000.00,
+  "notes": "Pompe principale du circuit de refroidissement"
+}

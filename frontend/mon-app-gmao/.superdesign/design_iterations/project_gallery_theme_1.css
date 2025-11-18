@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --background: oklch(0.17 0.01 240); /* Dark cool gray */
+  --foreground: oklch(0.95 0.01 240); /* Light gray for text */
+  
+  --card: oklch(0.22 0.01 240); /* Slightly lighter card background */
+  --card-foreground: oklch(0.95 0.01 240);
+
+  --popover: oklch(0.25 0.01 240);
+  --popover-foreground: oklch(0.95 0.01 240);
+
+  --primary: oklch(0.6 0.18 265); /* A generic primary, can be adapted */
+  --primary-foreground: oklch(0.98 0.01 240);
+
+  --secondary: oklch(0.25 0.01 240);
+  --secondary-foreground: oklch(0.85 0.01 240);
+
+  --muted: oklch(0.25 0.01 240);
+  --muted-foreground: oklch(0.6 0.01 240); /* For placeholder text, secondary info */
+
+  --accent: oklch(0.7 0.15 150); /* The vibrant green for buttons/notifications */
+  --accent-foreground: oklch(0.1 0.01 240);
+
+  --destructive: oklch(0.6 0.2 25); /* A standard red for destructive actions */
+  --destructive-foreground: oklch(0.98 0.01 240);
+
+  --border: oklch(0.28 0.01 240); /* Subtle borders */
+  --input: oklch(0.28 0.01 240);
+  --ring: oklch(0.7 0.15 150); /* Green ring for focus */
+
+  --radius: 0.75rem; /* 12px */
+  --font-sans: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+    font-family: var(--font-sans) !important;
+}

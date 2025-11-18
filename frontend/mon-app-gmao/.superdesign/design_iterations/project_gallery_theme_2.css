@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --background: oklch(0.98 0.01 240); /* Almost white with a cool tint */
+  --foreground: oklch(0.15 0.01 240); /* Dark gray for text */
+  
+  --card: oklch(1 0 0); /* Pure white for cards */
+  --card-foreground: oklch(0.15 0.01 240);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.01 240);
+
+  --primary: oklch(0.5 0.2 265); /* A vibrant purple */
+  --primary-foreground: oklch(0.98 0.01 240);
+
+  --secondary: oklch(0.95 0.01 240);
+  --secondary-foreground: oklch(0.3 0.01 240);
+
+  --muted: oklch(0.95 0.01 240);
+  --muted-foreground: oklch(0.5 0.01 240);
+
+  --accent: oklch(0.6 0.22 290); /* A complementary magenta for accents */
+  --accent-foreground: oklch(0.98 0.01 240);
+
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.98 0.01 240);
+
+  --border: oklch(0.9 0.01 240); /* Softer borders */
+  --input: oklch(0.95 0.01 240);
+  --ring: oklch(0.5 0.2 265);
+
+  --radius: 1rem; /* 16px */
+  --font-sans: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+    font-family: var(--font-sans) !important;
+}

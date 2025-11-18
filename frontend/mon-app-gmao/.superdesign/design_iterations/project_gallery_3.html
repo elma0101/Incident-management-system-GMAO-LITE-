@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Select</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="project_gallery_theme_3.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        body {
+            background-image: radial-gradient(circle, #333 1px, transparent 1px);
+            background-size: 10px 10px;
+        }
+        .scan-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,0.4) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 100;
+            animation: scan 0.1s linear infinite;
+        }
+        @keyframes scan {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 4px; }
+        }
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.9; }
+        }
+        .flicker {
+            animation: flicker 2s infinite;
+        }
+        .pixelated {
+            image-rendering: pixelated;
+        }
+        .card {
+            border-image-slice: 2;
+            border-image-width: 2;
+            border-image-repeat: stretch;
+            border-image-source: url('data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8" ?><svg version="1.1" width="5" height="5" xmlns="http://www.w3.org/2000/svg"><path d="M2 1 h1 v1 h-1 z M1 2 h1 v1 h-1 z M3 2 h1 v1 h-1 z M2 3 h1 v1 h-1 z" fill="rgb(255,0,255)" /></svg>');
+            border-style: solid;
+            border-width: 8px;
+        }
+    </style>
+</head>
+<body class="antialiased text-sm">
+    <div class="scan-lines"></div>
+
+    <!-- Header -->
+    <header class="bg-black/50 border-b-4 border-primary border-glow py-2">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="text-lg text-accent flicker">HIGH SCORES:</div>
+            <div class="flex-1 overflow-hidden">
+                <div class="flex animate-marquee">
+                    <span class="mx-4">🏆 1ST: @PLAYERONE 99999</span>
+                    <span class="mx-4">2ND: @PLAYER2 88888</span>
+                    <span class="mx-4">3RD: @PLAYER3 77777</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <h1 class="text-5xl text-center text-primary text-glow flicker mb-12">PROJECT SELECT</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="card bg-card p-4 border-glow">
+                <h2 class="text-center text-accent text-lg mb-4">AI RECIPE GENERATOR</h2>
+                <div class="bg-black p-2">
+                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-48 object-cover pixelated">
+                </div>
+                <div class="mt-4">
+                    <p><span class="text-primary">PLAYER:</span> @CreativeCoder</p>
+                    <p><span class="text-primary">LEVEL:</span> 8</p>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="card bg-card p-4 border-glow">
+                <h2 class="text-center text-accent text-lg mb-4">COLLABORATIVE STORY</h2>
+                <div class="bg-black p-2">
+                    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1973&auto=format&fit=crop" alt="Project Image" class="w-full h-48 object-cover pixelated">
+                </div>
+                <div class="mt-4">
+                    <p><span class="text-primary">PLAYER:</span> @StorySpinner</p>
+                    <p><span class="text-primary">LEVEL:</span> 3</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card bg-card p-4 border-glow">
+                <h2 class="text-center text-accent text-lg mb-4">LOCAL EVENT FINDER</h2>
+                <div class="bg-black p-2">
+                    <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-48 object-cover pixelated">
+                </div>
+                <div class="mt-4">
+                    <p><span class="text-primary">PLAYER:</span> @ARFinder</p>
+                    <p><span class="text-primary">LEVEL:</span> 12</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card bg-card p-4 border-glow">
+                <h2 class="text-center text-accent text-lg mb-4">PERSONALIZED FITNESS</h2>
+                <div class="bg-black p-2">
+                    <img src="https://images.unsplash.com/photo-1516131206008-dd041a9764fd?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-48 object-cover pixelated">
+                </div>
+                <div class="mt-4">
+                    <p><span class="text-primary">PLAYER:</span> @FitPlan</p>
+                    <p><span class="text-primary">LEVEL:</span> 5</p>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card bg-card p-4 border-glow">
+                <h2 class="text-center text-accent text-lg mb-4">POMODORO TIMER</h2>
+                <div class="bg-black p-2">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-48 object-cover pixelated">
+                </div>
+                <div class="mt-4">
+                    <p><span class="text-primary">PLAYER:</span> @Pomodoro</p>
+                    <p><span class="text-primary">LEVEL:</span> 2</p>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card bg-card p-4 border-glow">
+                <h2 class="text-center text-accent text-lg mb-4">AI CODE REVIEW</h2>
+                <div class="bg-black p-2">
+                    <img src="https://images.unsplash.com/photo-1550439062-609e1531270e?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-48 object-cover pixelated">
+                </div>
+                <div class="mt-4">
+                    <p><span class="text-primary">PLAYER:</span> @CodeReview</p>
+                    <p><span class="text-primary">LEVEL:</span> 10</p>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="card bg-card p-4 border-glow">
+                <h2 class="text-center text-accent text-lg mb-4">SMART HOME</h2>
+                <div class="bg-black p-2">
+                    <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-48 object-cover pixelated">
+                </div>
+                <div class="mt-4">
+                    <p><span class="text-primary">PLAYER:</span> @SmartHome</p>
+                    <p><span class="text-primary">LEVEL:</span> 7</p>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="card bg-card p-4 border-glow">
+                <h2 class="text-center text-accent text-lg mb-4">LANGUAGE LEARNING</h2>
+                <div class="bg-black p-2">
+                    <img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="w-full h-48 object-cover pixelated">
+                </div>
+                <div class="mt-4">
+                    <p><span class="text-primary">PLAYER:</span> @Lingo</p>
+                    <p><span class="text-primary">LEVEL:</span> 4</p>
+                </div>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="card bg-card p-4 border-glow">
+                <h2 class="text-center text-accent text-lg mb-4">VR MUSEUM TOUR</h2>
+                <div class="bg-black p-2">
+                    <img src="https://www.jasoren.com/wp-content/uploads/2018/08/museums-vr.jpg" alt="Project Image" class="w-full h-48 object-cover pixelated">
+                </div>
+                <div class="mt-4">
+                    <p><span class="text-primary">PLAYER:</span> @VRMuseum</p>
+                    <p><span class="text-primary">LEVEL:</span> 6</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-8 flicker">
+        <p class="text-2xl text-primary text-glow">INSERT COIN</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="project_gallery_theme_1.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+        }
+        .card {
+            background-color: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease-out;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px hsla(0, 0%, 0%, 0.2);
+        }
+        .level-badge {
+            background-color: #FBBF24; /* A gold-like color for levels */
+            color: #1F2937;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+        }
+        .tag {
+            background-color: var(--muted);
+            color: var(--muted-foreground);
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+        }
+        .tag:hover {
+            background-color: var(--accent);
+            color: var(--accent-foreground);
+        }
+        .icon-btn:hover svg {
+            transform: scale(1.1);
+            transition: transform 0.2s ease;
+        }
+        .notification-dot {
+            position: absolute;
+            top: -2px;
+            right: -3px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #EF4444; /* Red for notification */
+            border: 2px solid var(--background);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .level-up-btn {
+            background-color: var(--accent);
+            color: var(--accent-foreground);
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .level-up-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body class="flex">
+
+    <!-- Sidebar -->
+    <aside class="w-20 h-screen bg-card flex flex-col items-center py-6 fixed left-0 top-0">
+        <div class="text-teal-400 font-bold text-2xl">CP</div>
+        <nav class="flex flex-col items-center space-y-8 mt-16 flex-grow">
+            <a href="#" class="icon-btn text-gray-400 hover:text-white"><i data-lucide="compass"></i></a>
+            <a href="#" class="icon-btn text-gray-400 hover:text-white relative">
+                <i data-lucide="lightbulb"></i>
+                <span class="notification-dot"></span>
+            </a>
+            <a href="#" class="icon-btn text-gray-400 hover:text-white"><i data-lucide="users"></i></a>
+            <a href="#" class="icon-btn text-gray-400 hover:text-white"><i data-lucide="bar-chart-2"></i></a>
+            <a href="#" class="icon-btn text-gray-400 hover:text-white"><i data-lucide="bookmark"></i></a>
+        </nav>
+        <div class="flex flex-col items-center space-y-6">
+            <a href="#" class="icon-btn text-gray-400 hover:text-white"><i data-lucide="plus-circle"></i></a>
+            <a href="#" class="icon-btn text-gray-400 hover:text-white"><i data-lucide="settings"></i></a>
+            <img src="https://i.pravatar.cc/40?u=a042581f4e29026704d" alt="User Avatar" class="w-10 h-10 rounded-full mt-4">
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-20 w-full p-8">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-8">
+            <div class="relative w-1/3">
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5"></i>
+                <input type="text" placeholder="Search ideas..." class="w-full bg-muted text-foreground placeholder-muted-foreground pl-12 pr-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring">
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-muted-foreground border border-border rounded px-2 py-1">Ctrl+K</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <button class="level-up-btn flex items-center space-x-2 px-4 py-2 rounded-lg">
+                    <i data-lucide="star" class="w-5 h-5"></i>
+                    <span>Level Up</span>
+                </button>
+                <i data-lucide="bell" class="text-gray-400 w-6 h-6 icon-btn"></i>
+                <div class="flex items-center space-x-2 text-gray-300">
+                    <i data-lucide="gem" class="text-yellow-400 w-5 h-5"></i>
+                    <span>15</span>
+                </div>
+                <div class="flex items-center space-x-2 text-gray-300">
+                    <i data-lucide="flame" class="text-orange-400 w-5 h-5"></i>
+                    <span>10</span>
+                </div>
+                <div class="flex items-center space-x-2 text-gray-300">
+                    <div class="w-8 h-8 rounded-full border-2 border-accent flex items-center justify-center text-sm font-bold">Lvl 5</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" style="grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));">
+            <!-- Card 1 -->
+            <div class="card p-6 flex flex-col space-y-4">
+                <div class="flex items-center space-x-3">
+                    <img src="https://i.pravatar.cc/40?u=creativecoder" alt="Avatar" class="w-10 h-10 rounded-full">
+                    <div>
+                        <h3 class="font-semibold text-lg">AI Powered Recipe Generator</h3>
+                        <p class="text-sm text-muted-foreground">By @CreativeCoder <span class="level-badge">Level 8</span></p>
+                    </div>
+                </div>
+                <p class="text-foreground leading-relaxed">An app that suggests recipes based on ingredients you have, using AI to understand dietary restrictions and preferences. Users can like, share, and even try to build their own versions.</p>
+                <div class="flex items-center space-x-2">
+                    <span class="tag">#ai</span>
+                    <span class="tag">#foodtech</span>
+                    <span class="tag">#mobileapp</span>
+                </div>
+                <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="rounded-lg object-cover h-60 w-full">
+                <div class="flex justify-between items-center text-muted-foreground text-sm pt-4">
+                    <div class="flex items-center space-x-4">
+                        <span class="flex items-center space-x-1"><i data-lucide="thumbs-up" class="w-4 h-4"></i><span>128</span></span>
+                        <span class="flex items-center space-x-1"><i data-lucide="message-square" class="w-4 h-4"></i><span>32</span></span>
+                        <span class="flex items-center space-x-1"><i data-lucide="users" class="w-4 h-4"></i><span>7</span></span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span>May 30 • 11m read</span>
+                        <i data-lucide="bookmark" class="w-5 h-5 icon-btn"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card p-6 flex flex-col space-y-4">
+                <div class="flex items-center space-x-3">
+                    <img src="https://i.pravatar.cc/40?u=storyspinner" alt="Avatar" class="w-10 h-10 rounded-full">
+                    <div>
+                        <h3 class="font-semibold text-lg">Collaborative Story Writing</h3>
+                        <p class="text-sm text-muted-foreground">By @StorySpinner <span class="level-badge">Level 3</span></p>
+                    </div>
+                </div>
+                <p class="text-foreground leading-relaxed">A website where users can start stories and others can contribute paragraphs or chapters. Implement version control for different story branches and a voting system.</p>
+                <div class="flex items-center space-x-2">
+                    <span class="tag">#writing</span>
+                    <span class="tag">#collaboration</span>
+                    <span class="tag">#webapp</span>
+                </div>
+                <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1973&auto=format&fit=crop" alt="Project Image" class="rounded-lg object-cover h-60 w-full">
+                <div class="flex justify-between items-center text-muted-foreground text-sm pt-4">
+                    <div class="flex items-center space-x-4">
+                        <span class="flex items-center space-x-1"><i data-lucide="thumbs-up" class="w-4 h-4"></i><span>95</span></span>
+                        <span class="flex items-center space-x-1"><i data-lucide="message-square" class="w-4 h-4"></i><span>18</span></span>
+                        <span class="flex items-center space-x-1"><i data-lucide="users" class="w-4 h-4"></i><span>4</span></span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span>May 28 • 8m read</span>
+                        <i data-lucide="bookmark" class="w-5 h-5 icon-btn"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Promoted Card -->
+            <div class="card p-6 flex flex-col space-y-4 row-span-2 bg-blue-900/20 border-blue-500">
+                 <div class="flex items-center space-x-3">
+                    <img src="https://i.pravatar.cc/40?u=hostman" alt="Avatar" class="w-10 h-10 rounded-lg">
+                    <div>
+                        <h3 class="font-semibold text-lg">Hostman</h3>
+                        <p class="text-sm text-blue-400">Promoted</p>
+                    </div>
+                </div>
+                <h2 class="text-2xl font-bold text-white">Your Project Deserves the Best Hosting!</h2>
+                <p class="text-blue-200 leading-relaxed">Hostman powers your project from idea to production. Promo FIRST10 for 10% off on all services.</p>
+                <img src="https://images.unsplash.com/photo-1578574577315-3fbeb0cecdc2?q=80&w=2070&auto=format&fit=crop" alt="Hosting Image" class="rounded-lg object-cover h-60 w-full mt-auto">
+                <div class="flex justify-between items-center pt-4">
+                    <button class="flex items-center space-x-2 px-4 py-2 rounded-lg bg-gray-600/50 text-white hover:bg-gray-500/50">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span>Remove</span>
+                    </button>
+                    <button class="px-6 py-2 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-500">
+                        Try It Now
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="card p-6 flex flex-col space-y-4">
+                <div class="flex items-center space-x-3">
+                    <img src="https://i.pravatar.cc/40?u=arfinder" alt="Avatar" class="w-10 h-10 rounded-full">
+                    <div>
+                        <h3 class="font-semibold text-lg">Local Event Finder with AR</h3>
+                        <p class="text-sm text-muted-foreground">By @ARFinder <span class="level-badge">Level 12</span></p>
+                    </div>
+                </div>
+                <p class="text-foreground leading-relaxed">Discover local events and meetups through an augmented reality interface. Point your camera to see event details overlaid on the real world.</p>
+                <div class="flex items-center space-x-2">
+                    <span class="tag">#ar</span>
+                    <span class="tag">#local</span>
+                    <span class="tag">#social</span>
+                </div>
+                <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=2070&auto=format&fit=crop" alt="Project Image" class="rounded-lg object-cover h-60 w-full">
+                <div class="flex justify-between items-center text-muted-foreground text-sm pt-4">
+                    <div class="flex items-center space-x-4">
+                        <span class="flex items-center space-x-1"><i data-lucide="thumbs-up" class="w-4 h-4"></i><span>240</span></span>
+                        <span class="flex items-center space-x-1"><i data-lucide="message-square" class="w-4 h-4"></i><span>88</span></span>
+                        <span class="flex items-center space-x-1"><i data-lucide="users" class="w-4 h-4"></i><span>15</span></span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span>May 25 • 15m read</span>
+                        <i data-lucide="bookmark" class="w-5 h-5 icon-btn"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

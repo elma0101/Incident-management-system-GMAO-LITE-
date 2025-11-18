@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear QR Code Cache</title>
+</head>
+<body>
+    <h1>Clear QR Code Cache</h1>
+    <button onclick="clearCache()">Clear Cache</button>
+    <div id="result"></div>
+    
+    <script>
+        function clearCache() {
+            localStorage.removeItem('gmao_qr_code_cache');
+            document.getElementById('result').innerHTML = '<p style="color: green;">QR code cache cleared successfully!</p>';
+        }
+    </script>
+</body>
+</html>

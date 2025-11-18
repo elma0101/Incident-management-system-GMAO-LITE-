@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --background: oklch(0.05 0 0); /* Black background */
+  --foreground: oklch(0.95 0.05 150); /* Neon green text */
+  
+  --card: oklch(0.1 0.02 265); /* Deep purple for cards */
+  --card-foreground: oklch(0.95 0.05 150);
+
+  --primary: oklch(0.7 0.2 290); /* Hot pink/magenta for primary actions */
+  --primary-foreground: oklch(0.05 0 0);
+
+  --accent: oklch(0.8 0.25 150); /* Bright cyan for accents */
+  --accent-foreground: oklch(0.05 0 0);
+
+  --border: oklch(0.7 0.2 290); /* Neon pink borders */
+  --ring: oklch(0.8 0.25 150); /* Cyan focus ring */
+
+  --font-sans: 'Press Start 2P', cursive;
+}
+
+body {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+    font-family: var(--font-sans) !important;
+    text-shadow: 0 0 5px var(--foreground), 0 0 10px var(--foreground);
+}
+
+.text-glow {
+    text-shadow: 0 0 8px var(--primary), 0 0 12px var(--primary);
+}
+
+.border-glow {
+    box-shadow: 0 0 5px var(--border), 0 0 10px var(--border) inset;
+}
